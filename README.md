@@ -35,8 +35,14 @@ sidecar at `/scripts/backup.sh`, so it can change without rebuilding the image.
 GitHub Actions builds on every push to `main` that changes the `Dockerfile` or
 the workflow, and pushes to the GitHub Container Registry:
 
+- `ghcr.io/rhierlmeier/backupagent:<version>` (e.g. `1.0.0`)
 - `ghcr.io/rhierlmeier/backupagent:latest`
 - `ghcr.io/rhierlmeier/backupagent:<sha>`
+
+Every such build is a release `vX.Y.Z`: patch +1 by default, `[minor]` or
+`[major]` in a commit subject bumps minor or major. The GitHub release lists
+the commit subjects since the previous release. Pin `<version>@sha256:…` to
+get changelogs in dependency update PRs.
 
 Base images are pinned by digest and updated by Dependabot. restic minor and
 major updates are excluded and need a manual review.
